@@ -85,18 +85,72 @@ st.markdown("""
 
 # Sidebar Navigasi
 st.sidebar.title("🧭 Modul Praktikum")
-modul = st.sidebar.radio(
-    "Pilih Halaman:",
-    [
-        "1. Preparasi & Rendemen (Bab I, IX-XI)",
-        "2. Skrining Fitokimia (Bab II)",
-        "3. Kurva Standar TPC & FRAP (Bab III, V)",
-        "4. Uji IC50: DPPH & Antiinflamasi (Bab IV, VIII)",
-        "5. Toksisitas LC50 BSLT (Bab VI)",
-        "6. Zona Hambat & KLT Rf (Bab VII, IX-XI)",
-        "7. Tentang & Rumus Kimia"
-    ]
-)
+# --- CSS KUSTOM UNTUK SIDEBAR ALA DASHBOARD ---
+st.markdown("""
+    <style>
+    .sidebar-category {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #94A3B8;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-top: 1.2rem;
+        margin-bottom: 0.35rem;
+        padding-left: 0.2rem;
+    }
+    section[data-testid="stSidebar"] div.stButton > button {
+        width: 100%;
+        text-align: left;
+        justify-content: flex-start;
+        border: none;
+        background-color: transparent;
+        color: #334155;
+        font-weight: 500;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        box-shadow: none;
+    }
+    section[data-testid="stSidebar"] div.stButton > button:hover {
+        background-color: #E0F2FE;
+        color: #0284C7;
+        border: none;
+    }
+    section[data-testid="stSidebar"] div.stButton > button:focus {
+        background-color: #E0F2FE;
+        color: #0284C7;
+        box-shadow: none;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# --- INISIALISASI HALAMAN AKTIF ---
+if "modul_aktif" not in st.session_state:
+    st.session_state.modul_aktif = "1. Preparasi & Rendemen (Bab I, IX-XI)"
+
+# --- SIDEBAR NAVIGASI BERKELOMPOK ---
+with st.sidebar:
+    st.markdown("<div class='sidebar-category'>MENU UTAMA</div>", unsafe_allow_html=True)
+    if st.button("⚖️  Preparasi & Rendemen", use_container_width=True):
+        st.session_state.modul_aktif = "1. Preparasi & Rendemen (Bab I, IX-XI)"
+    if st.button("🔬  Skrining Fitokimia", use_container_width=True):
+        st.session_state.modul_aktif = "2. Skrining Fitokimia (Bab II)"
+
+    st.markdown("<div class='sidebar-category'>ANALISIS & PENGUJIAN</div>", unsafe_allow_html=True)
+    if st.button("📈  Kurva Standar TPC & FRAP", use_container_width=True):
+        st.session_state.modul_aktif = "3. Kurva Standar TPC & FRAP (Bab III, V)"
+    if st.button("🛡️  Uji IC50 (DPPH & Antiinflamasi)", use_container_width=True):
+        st.session_state.modul_aktif = "4. Uji IC50: DPPH & Antiinflamasi (Bab IV, VIII)"
+    if st.button("🦐  Toksisitas LC50 BSLT", use_container_width=True):
+        st.session_state.modul_aktif = "5. Toksisitas LC50 BSLT (Bab VI)"
+    if st.button("🧫  Zona Hambat & KLT Rf", use_container_width=True):
+        st.session_state.modul_aktif = "6. Zona Hambat & KLT Rf (Bab VII, IX-XI)"
+
+    st.markdown("<div class='sidebar-category'>DOKUMENTASI</div>", unsafe_allow_html=True)
+    if st.button("📚  Tentang & Rumus Kimia", use_container_width=True):
+        st.session_state.modul_aktif = "7. Tentang & Rumus Kimia"
+
+modul = st.session_state.modul_aktif
 
 # --- MODUL 1: PREPARASI & RENDEMEN ---
 if modul == "1. Preparasi & Rendemen (Bab I, IX-XI)":
