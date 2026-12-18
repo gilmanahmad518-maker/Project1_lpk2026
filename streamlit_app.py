@@ -78,8 +78,8 @@ st.markdown("""
     .main-header p { margin: 0.3rem 0 0 0; opacity: 0.9; }
     </style>
     <div class="main-header">
-        <h1>🧪 KOBA Date With you </h1>
-        <p>Asisten Komputasi Data Praktikum Kimia Organik Bahan Alam</p>
+        <h1>🧪 Sobat KOBA </h1>
+        <p>KOBA Lebih mudah dengan Sobat KOBA</p>
     </div>
 """, unsafe_allow_html=True)
 
