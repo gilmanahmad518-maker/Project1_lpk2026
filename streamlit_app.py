@@ -302,6 +302,14 @@ elif modul == "3. Kurva Standar TPC & FRAP (Bab III, V)":
             m3.metric("Kadar Total (mg/g)", kadar_teks)
             st.caption(f"Persamaan Regresi: **y = {slope:.4f}x + ({intercept:.4f})**")
 
+            # Validasi Kualitas Linearitas (R²)
+            if r_sq >= 0.99:
+                st.success(f"✅ Linearitas sangat baik (R² = {r_sq:.4f} ≥ 0.99). Kurva kalibrasi valid!")
+            elif r_sq >= 0.95:
+                st.warning(f"⚠️ Linearitas cukup (R² = {r_sq:.4f}). Pastikan tidak ada kesalahan pipet pada titik tertentu.")
+            else:
+                st.error(f"❌ Linearitas rendah (R² = {r_sq:.4f} < 0.95). Disarankan memeriksa outlier atau membuat ulang deret standar.")
+
             df_hasil = pd.DataFrame({
                 "Parameter": ["Persamaan Regresi", "R²", "Mean Absorbansi Sampel", "SD Absorbansi Sampel", "Konsentrasi Terukur (ppm)", "Kadar Total (mg/g)", "SD Kadar Total (mg/g)"],
                 "Nilai": [f"y = {slope:.4f}x + ({intercept:.4f})", round(r_sq, 4), round(abs_sampel, 4), round(sd_sampel, 4), round(c_terukur, 2), round(kadar_total, 2), round(sd_kadar, 2)]
@@ -393,6 +401,28 @@ elif modul == "4. Uji IC50: DPPH & Antiinflamasi (Bab IV, VIII)":
             })
             excel_data = buat_file_excel({"Data_Inhibisi": hasil_ic, "Hasil_IC50": df_ringkasan_ic})
             st.download_button("📥 Unduh Laporan IC50 (.xlsx)", excel_data, "Laporan_Uji_IC50.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+            # --- PERBANDINGAN DENGAN KONTROL POSITIF ---
+            st.markdown("---")
+            bandingkan = st.checkbox("Bandingkan dengan Kontrol Positif (misal: Vit C / Na Diklofenak)")
+            if bandingkan:
+                c_k1, c_k2 = st.columns(2)
+                nama_kp = c_k1.text_input("Nama Kontrol Positif", value="Asam Askorbat (Vit C)")
+                ic50_kp = c_k2.number_input("IC₅₀ Kontrol Positif (ppm)", min_value=0.01, value=12.5)
+                
+                rasio_potensi = ic50 / ic50_kp
+                st.info(f"📊 Aktivitas sampel ekstrak sekitar **{rasio_potensi:.2f}× lebih lemah** dibanding {nama_kp} (semakin kecil IC₅₀, semakin kuat aktivitasnya).")
+                
+                fig_bar = go.Figure(data=[
+                    go.Bar(name="Sampel Ekstrak", x=["Sampel Ekstrak", nama_kp], y=[ic50, ic50_kp],
+                           marker_color=["#0284C7", "#0D9488"], text=[f"{ic50:.2f}", f"{ic50_kp:.2f}"], textposition="auto")
+                ])
+                fig_bar.update_layout(
+                    title="Perbandingan Nilai IC₅₀ (ppm)", height=260,
+                    margin=dict(l=20, r=20, t=40, b=20),
+                    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)"
+                )
+                st.plotly_chart(fig_bar, use_container_width=True)
 
 # --- MODUL 5: TOKSISITAS BSLT ---
 elif modul == "5. Toksisitas LC50 BSLT (Bab VI)":
