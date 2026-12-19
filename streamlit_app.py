@@ -55,8 +55,8 @@ def buat_grafik_regresi(x, y, slope, intercept, r_sq, judul, label_x, label_y, y
         xaxis_title=label_x,
         yaxis_title=label_y,
         height=350,
-        margin=dict(l=20, r=20, t=45, b=20),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        margin=dict(l=20, r=20, t=75, b=20),
+        legend=dict(orientation="h", yanchor="top", y=-0.25, xanchor="right", x=1),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)"
     )
