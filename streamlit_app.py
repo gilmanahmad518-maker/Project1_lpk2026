@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from scipy.stats import linregress, norm
 
-st.set_page_config(page_title="KOBA Date with you | Komputasi Data KOBA", page_icon="🧪", layout="wide")
+st.set_page_config(page_title="Sobat KOBA | Solusi Praktik KOBA", page_icon="🧪", layout="wide")
 
 # Fungsi helper untuk membuat file Excel (.xlsx) dari beberapa sheet
 def buat_file_excel(sheets_dict):
