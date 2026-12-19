@@ -79,7 +79,7 @@ st.markdown("""
     </style>
     <div class="main-header">
         <h1>🧪 Sobat KOBA </h1>
-        <p>KOBA Lebih mudah dengan Sobat KOBA</p>
+        <p>Praktik KOBA Lebih mudah dengan Sobat KOBA</p>
     </div>
 """, unsafe_allow_html=True)
 
